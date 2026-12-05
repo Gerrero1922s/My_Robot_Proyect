@@ -1,7 +1,18 @@
 #include <Servo.h>
 
 #include <WiFiS3.h>
-#include <UnoR4WiFi_WebServer.h>
+#include <UnoR4WiFi_WebServer.h> 
+/* 
+Use la libreria que se incluye en eeste repositorio. o modifique el archivo UnoR4Wifi_WebSocket.cpp,
+en la funcion bool UnoR4WiFi_WebSocket::begin()  linea 54
+en el if que checa si el Wifi esta conectado y elinala o campialo de != a == quedando haci:
+  if (WiFi.status() == WL_CONNECTED) { //Modifiqe ezte apartado, original es !=
+    Serial.println("WiFi not connected! Cannot start WebSocket server.");
+    return false;
+  }
+  
+
+*/
 #include "web_html.h"
 
 const char SSID[] = "moto";
